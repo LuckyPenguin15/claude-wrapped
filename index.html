@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Wrapped</title>
+<meta name="description" content="Turn your Claude data export into a year-in-review story with its own generated soundtrack. Runs entirely in your browser.">
+<meta name="theme-color" content="#0f1024">
+<meta property="og:title" content="Claude Wrapped">
+<meta property="og:description" content="Your year with Claude as a story: top topics, late nights, your Claude personality and a soundtrack made from your chats.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luckypenguin15.github.io/claude-wrapped/docs/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='3' width='14' height='24' rx='4' fill='%232340ff' transform='rotate(-18 16 27)'/%3E%3Crect x='9' y='3' width='14' height='24' rx='4' fill='%23ff5b3a'/%3E%3Crect x='9' y='3' width='14' height='24' rx='4' fill='%23ffd43b' transform='rotate(18 16 27)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="landing" id="landing">
+  <header class="top-row">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Claude Wrapped</a>
+    <a class="gh" href="https://github.com/LuckyPenguin15/claude-wrapped"><span class="hide-s">Source on&nbsp;</span>GitHub</a>
+  </header>
+
+  <section class="hero">
+    <h1>Your year with Claude, wrapped.</h1>
+    <p class="lede">Drop in your Claude data export and get your year back as a story: your top topics, your latest nights, your busiest day, your Claude personality, and a soundtrack generated from your chats.</p>
+  </section>
+
+  <div class="fan" aria-hidden="true">
+    <div class="fc fc1">
+      <p class="k">This year you started</p>
+      <div class="big">1,204</div>
+      <h3>conversations with Claude</h3>
+      <div class="fsq">
+        <i style="background:#8fd0ff"></i><i style="background:#6f86ff"></i><i style="background:#b9a7ff"></i><i style="background:#ff9ad5"></i><i style="background:#ff5b3a"></i><i style="background:#ff8a1f"></i><i style="background:#ffd43b"></i><i style="background:#38d9a9"></i>
+        <i style="background:#ffd43b"></i><i style="background:#8fd0ff"></i><i style="background:#ff9ad5"></i><i style="background:#b9a7ff"></i><i style="background:#ff8a1f"></i><i style="background:#6f86ff"></i><i style="background:#ff5b3a"></i><i style="background:#ffd43b"></i>
+        <i style="background:#b9a7ff"></i><i style="background:#ff5b3a"></i><i style="background:#8fd0ff"></i><i style="background:#ffd43b"></i><i style="background:#ff9ad5"></i><i style="background:#38d9a9"></i><i style="background:#6f86ff"></i><i style="background:#ff8a1f"></i>
+      </div>
+    </div>
+    <div class="fc fc2">
+      <p class="k">Your Claude personality</p>
+      <h3>The Night Owl Builder</h3>
+      <p>You came to make things. Claude was your pair programmer, minus the coffee breaks.</p>
+      <div class="fbars"><span>Builder<i style="width:100%"></i></span><span>Sprinter<i style="width:62%"></i></span><span>Curious<i style="width:40%"></i></span></div>
+    </div>
+    <div class="fc fc3">
+      <p class="k">Your top topics</p>
+      <h3>You kept coming back to Python</h3>
+      <ol class="flist"><li><small>1</small>Python</li><li><small>2</small>Sourdough</li><li><small>3</small>Lisbon</li><li><small>4</small>Calculus</li></ol>
+    </div>
+    <p class="note">Sample cards with made-up numbers</p>
+  </div>
+
+  <section class="controls">
+    <div id="panel-drop">
+      <ol class="steps">
+        <li><span>In Claude on the web or the desktop app, open <b>Settings → Privacy</b> and click <b>Export data</b>.</span></li>
+        <li><span>Download the .zip from the email Claude sends you. The link expires after 24 hours.</span></li>
+        <li><span>Drop the .zip here. It never leaves your browser.</span></li>
+      </ol>
+      <div class="drop" id="drop">
+        <div class="drop-t">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <p><b>Drop your export here</b><span>The .zip, or conversations.json from inside it</span></p>
+        </div>
+        <div class="btns">
+          <button class="btn primary" id="pick" type="button">Choose file</button>
+          <button class="btn ghost" id="demo" type="button">Try the demo</button>
+        </div>
+        <input type="file" id="file" accept=".zip,.json,application/zip,application/json" multiple hidden>
+      </div>
+      <p class="err" id="drop-err" role="alert" hidden></p>
+    </div>
+
+    <div id="panel-loading" class="loading" hidden aria-live="polite">
+      <div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p id="load-msg">Opening your export…</p>
+      <div class="pbar indet" id="load-bar"><i></i></div>
+    </div>
+
+    <div id="panel-ready" class="ready" hidden>
+      <p class="found" id="found"></p>
+      <p class="lbl">Pick a year</p>
+      <div class="years" id="years" role="radiogroup" aria-label="Year"></div>
+      <label class="toggle"><input type="checkbox" id="sound" checked><span>Play the soundtrack (turn your sound on)</span></label>
+      <button class="btn primary big" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span id="play-label">Play my Wrapped</span></button>
+      <button class="link" id="again" type="button">Use a different file</button>
+    </div>
+
+    <p class="privacy"><b>Private by design.</b> This page reads your export on your own device. Nothing is uploaded, stored or tracked, and the code is open on GitHub. You can also <a href="https://github.com/LuckyPenguin15/claude-wrapped/archive/refs/heads/main.zip">download the page</a> and run it offline.</p>
+  </section>
+
+  <footer class="foot">
+    <span>Unofficial fan project. Not made by or affiliated with Anthropic or Spotify.</span>
+    <span>The soundtrack is generated live in your browser. No audio files.</span>
+  </footer>
+</div>
+
+<div class="story" id="story" hidden></div>
+
+<script src="js/util.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/parse.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/music.js"></script>
+<script src="js/slides.js"></script>
+<script src="js/story.js"></script>
+<script src="js/share.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
