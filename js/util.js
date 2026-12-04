@@ -8,9 +8,9 @@ window.CW = window.CW || {};
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   // Where people can make their own. Shown on the share card and in the copied summary.
-  CW.SITE = 'https://luckypenguin15.github.io/claude-wrapped/';
-  CW.SITE_SHORT = 'luckypenguin15.github.io/claude-wrapped';
-  CW.REPO = 'https://github.com/LuckyPenguin15/claude-wrapped';
+  CW.SITE = 'https://luckypenguin15.github.io/wrapped/';
+  CW.SITE_SHORT = 'luckypenguin15.github.io/wrapped';
+  CW.REPO = 'https://github.com/LuckyPenguin15/wrapped';
 
   CW.U = {
     MONTHS, MON, DAYS,

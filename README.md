@@ -2,7 +2,7 @@
 
 Your year with Claude, as a story you can tap through, with an original soundtrack generated from your own chats.
 
-**Try it: https://luckypenguin15.github.io/claude-wrapped/** (click **Try the demo** if you don't have an export yet)
+**Try it: https://luckypenguin15.github.io/wrapped/** (click **Try the demo** if you don't have an export yet)
 
 ![Six story cards from a demo Wrapped: the intro, total chats, the Claude clock, top topics, the personality reveal and the soundtrack](docs/preview.jpg)
 
@@ -58,8 +58,8 @@ Everything runs on your device. The page reads your export with JavaScript in th
 No build step and no dependencies.
 
 ```bash
-git clone https://github.com/LuckyPenguin15/claude-wrapped.git
-cd claude-wrapped
+git clone https://github.com/LuckyPenguin15/wrapped.git
+cd wrapped
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 

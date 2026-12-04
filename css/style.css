@@ -20,7 +20,7 @@ body.playing{overflow:hidden}
 
 /* ---------- Landing ---------- */
 .landing{max-width:1240px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:clamp(16px,3vw,30px) max(5vw,18px) 24px;display:grid;
-  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top top" "hero fan" "controls fan" "foot foot";column-gap:clamp(24px,5vw,72px);row-gap:20px;align-content:start}
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top top" "hero fan" "controls fan" "faq faq" "foot foot";column-gap:clamp(24px,5vw,72px);row-gap:20px;align-content:start}
 .top-row{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:10px;font:800 17px var(--display);text-decoration:none}
 .mark{position:relative;width:30px;height:30px;display:inline-block}
@@ -97,10 +97,22 @@ body.playing{overflow:hidden}
 .fan .note{position:absolute;left:0;right:0;bottom:2%;text-align:center;font-size:13px;color:rgba(255,245,228,.55)}
 @media (max-width:480px){.hide-s{display:none}}
 @media (max-width:860px){
-  .landing{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "hero" "fan" "controls" "foot"}
+  .landing{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "hero" "fan" "controls" "faq" "foot"}
   .fan{min-height:420px}
   .fc{width:min(210px,38%)}
 }
+
+.faq{grid-area:faq;padding-top:clamp(24px,5vw,56px);display:grid;gap:18px}
+.faq h2{font-size:clamp(26px,3.2vw,40px)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.qs details{background:var(--night);border-radius:18px;padding:0 20px}
+.qs summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:17px;cursor:pointer;list-style:none}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+";font:800 22px var(--display);color:var(--sun);flex:none;transition:transform .2s}
+.qs details[open] summary::after{transform:rotate(45deg)}
+.qs p{padding-bottom:18px;color:rgba(255,245,228,.82);max-width:62ch}
+.qs code{background:rgba(255,245,228,.1);padding:1px 6px;border-radius:6px}
+@media (max-width:760px){.qs{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Story ---------- */
 .story{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:20px;background:#05060f;background:color-mix(in srgb,var(--outer,#000) 30%,#05060f);transition:background .8s}
